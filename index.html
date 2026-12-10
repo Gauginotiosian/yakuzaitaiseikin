@@ -36,7 +36,7 @@ button.go{background:var(--pink);color:#fff;border-color:var(--pink);width:100%;
 <div id="hud">
   <div><div class="lab"><span>⏱ 残り</span><span id="tm">90</span></div><div class="bar"><i id="tb" style="background:#4a9df0;width:100%"></i></div></div>
   <div><div class="lab"><span>🦠 菌の数</span><span id="cnt">0</span></div><div class="bar"><i id="cb" style="background:#3fbf7f"></i></div></div>
-  <div><div class="lab"><span>💊 薬の濃度</span><span id="cv">60</span></div><div class="bar"><i id="pb" style="background:#ff7aa8"></i><b style="left:15%"></b><b style="left:50%"></b></div></div>
+  <div><div class="lab"><span>💊 薬の濃度</span><span id="cv">60</span></div><div class="bar"><i id="pb" style="background:#ff7aa8"></i><b style="left:15%"></b><b style="left:70%"></b></div></div>
   <div><div class="lab"><span>🛡 耐性菌の割合</span><span id="rv">0%</span></div><div class="bar"><i id="rb" style="background:#9b6bff"></i></div></div>
   <div id="zone"></div>
 </div>
@@ -49,7 +49,7 @@ button.go{background:var(--pink);color:#fff;border-color:var(--pink);width:100%;
       <p>きみは<b>抗菌薬のカプセル</b>。マウス（スマホは指）で動かして、体の中の菌をやっつけよう！</p>
       <p class="legend">
         <span>🟢 ふつうの菌：お薬の濃度15以上で退治</span><br>
-        <span>🟡 すこし耐性の菌：お薬の濃度50以上でないと効かない</span><br>
+        <span>🟡 すこし耐性の菌：お薬の濃度70以上でないと効かない</span><br>
         <span>🟣🛡 完全な耐性菌：この薬は効かない</span><br>
         <span>🔴 ウイルス：当たると濃度が大ダウン！</span><br>
         <span>💊 お薬：取ると濃度アップ（飲み続けよう）</span>
@@ -124,7 +124,7 @@ function update(dt){
     S.b.push(mkB(t,b.x+rnd(-18,18),b.y+rnd(-18,18)))}}
   var dd=Math.hypot(b.x-p.x,b.y-p.y);
   if(dd<R+b.r*.6){
-   var kill=(b.t==="S"&&p.c>=15)||(b.t==="M"&&p.c>=50);
+   var kill=(b.t==="S"&&p.c>=15)||(b.t==="M"&&p.c>=70);
    if(kill){S.b.splice(i,1);p.c=Math.min(100,p.c+(b.t==="M"?3:2));S.kills++;boom(b.x,b.y,COL[b.t]);say(b.x,b.y,"退治！","#2a9d63")}
    else{var ux=(b.x-p.x)/(dd||1),uy=(b.y-p.y)/(dd||1);b.x+=ux*40*dt*6;b.y+=uy*40*dt*6;b.a=Math.atan2(uy,ux);
     if(!b.nt||b.nt<=0){say(b.x,b.y-14,b.t==="S"?"濃度ふそく":"効かない…","#8a6d00");b.nt=1.2}}
@@ -195,7 +195,7 @@ function hud(){
  $("cv").textContent=Math.round(p.c);$("pb").style.width=Math.max(0,p.c)+"%";
  var rf=c.n?Math.round((c.m+c.r)/c.n*100):0;$("rv").textContent=rf+"%";$("rb").style.width=rf+"%";
  var z=$("zone");
- if(p.c>=50){z.textContent="🟢 高濃度：すこし耐性の菌にも効く！";z.style.color="#2a9d63"}
+ if(p.c>=70){z.textContent="🟢 高濃度：すこし耐性の菌にも効く！";z.style.color="#2a9d63"}
  else if(p.c>=15){z.textContent="🟠 濃度が低め：ふつうの菌だけ。耐性菌が生き残ってふえるかも…";z.style.color="#c27a00"}
  else{z.textContent="🔴 うすすぎ！どの菌も倒せない。お薬を取ろう";z.style.color="#d11f1f"}
 }
