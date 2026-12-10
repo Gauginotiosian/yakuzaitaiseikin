@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>耐性菌ストップ！アガー</title>
+<title>耐性菌ストップ！</title>
 <meta name="claude:search" content="agar.io風の薬剤耐性（AMR）学習ゲーム。抗菌薬のカプセルを動かして細菌をやっつけ、ウイルスには当たらないようにする。薬の濃度が足りないと生き残った耐性菌の割合が増える選択圧を体験できる。マウスやタッチで操作するかわいいアクション。">
 <style>
 :root{--bg:#fff7ec;--card:#fff;--ink:#3b2f2f;--sub:#7a6a6a;--line:#f1dcc4;--btn:#ffe3b8;--pink:#ff7aa8}
@@ -45,16 +45,16 @@ button.go{background:var(--pink);color:#fff;border-color:var(--pink);width:100%;
   <button id="stop" class="hide">🛑 薬をやめる</button>
   <div id="p1" class="panel">
     <div class="card">
-      <h2>💊 耐性菌ストップ！アガー</h2>
+      <h2>💊 耐性菌ストップ！</h2>
       <p>きみは<b>抗菌薬のカプセル</b>。マウス（スマホは指）で動かして、体の中の菌をやっつけよう！</p>
       <p class="legend">
-        <span>🟢 ふつうの菌：濃度15以上で退治</span><br>
-        <span>🟡 すこし耐性の菌：濃度50以上でないと効かない</span><br>
+        <span>🟢 ふつうの菌：お薬の濃度15以上で退治</span><br>
+        <span>🟡 すこし耐性の菌：お薬の濃度50以上でないと効かない</span><br>
         <span>🟣🛡 完全な耐性菌：この薬は効かない</span><br>
         <span>🔴 ウイルス：当たると濃度が大ダウン！</span><br>
         <span>💊 お薬：取ると濃度アップ（飲み続けよう）</span>
       </p>
-      <p class="small">濃度が低いままだと、ふつうの菌だけが減って、すこし耐性の菌が生き残ってふえてしまいます（選択圧）。90秒のあいだ濃度を保って、飲み切ろう！</p>
+      <p class="small">濃度が低いままだと、ふつうの菌だけが減って、耐性菌が生き残ってふえてしまいます（選択圧）。菌が増え過ぎると終了！</p>
       <button class="go" id="start">スタート！</button>
     </div>
   </div>
